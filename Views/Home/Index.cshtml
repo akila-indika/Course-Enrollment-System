@@ -1,0 +1,28 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    var s = (dynamic)ViewData["Stats"];
+}
+<div class="row text-center">
+    <div class="col-md-4 mb-3">
+        <div class="card"><div class="card-body">
+            <h5 class="card-title">Students</h5>
+            <p class="display-6">@s.Students</p>
+        </div></div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card"><div class="card-body">
+            <h5 class="card-title">Courses</h5>
+            <p class="display-6">@s.Courses</p>
+        </div></div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card"><div class="card-body">
+            <h5 class="card-title">Enrollments</h5>
+            <p class="display-6">@s.Enrollments</p>
+        </div></div>
+    </div>
+</div>
+<div class="text-center mt-4">
+    <a class="btn btn-primary" asp-controller="Students" asp-action="Index">Manage Students</a>
+    <a class="btn btn-secondary" asp-controller="Courses" asp-action="Index">Manage Courses</a>
+</div>

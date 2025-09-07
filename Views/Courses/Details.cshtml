@@ -1,0 +1,21 @@
+@model StudentManagement.Models.Course
+@{
+    ViewData["Title"] = "Course Details";
+}
+<h2>@Model.Title</h2>
+<p><strong>Credits:</strong> @Model.Credits</p>
+<h4>Students</h4>
+@if (!Model.Enrollments.Any())
+{
+    <p>No students enrolled.</p>
+}
+else
+{
+    <ul>
+    @foreach (var e in Model.Enrollments)
+    {
+        <li>@e.Student.Name (@e.Student.Email)</li>
+    }
+    </ul>
+}
+<a class="btn btn-secondary" asp-action="Index">Back</a>

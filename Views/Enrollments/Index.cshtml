@@ -1,0 +1,29 @@
+@model IEnumerable<StudentManagement.Models.Enrollment>
+@{
+    ViewData["Title"] = "Enrollments";
+}
+<h2>Enrollments</h2>
+<p>
+    <a class="btn btn-success" asp-action="Create">+ Add Enrollment</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var e in Model)
+{
+    <tr>
+        <td>@e.Student.Name</td>
+        <td>@e.Course.Title</td>
+        <td class="table-actions">
+            <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-studentId="@e.StudentId" asp-route-courseId="@e.CourseId">Delete</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

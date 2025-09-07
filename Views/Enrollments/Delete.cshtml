@@ -1,0 +1,12 @@
+@model StudentManagement.Models.Enrollment
+@{
+    ViewData["Title"] = "Delete Enrollment";
+}
+<h2>Delete Enrollment</h2>
+<p>Remove <strong>@Model.Student.Name</strong> from <strong>@Model.Course.Title</strong>?</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" name="studentId" value="@Model.StudentId" />
+    <input type="hidden" name="courseId" value="@Model.CourseId" />
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+</form>

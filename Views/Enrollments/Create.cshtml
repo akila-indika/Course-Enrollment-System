@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Create Enrollment";
+}
+<h2>Create Enrollment</h2>
+<form asp-action="Create" method="post" class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label">Student</label>
+        <select class="form-select" name="StudentId" asp-items="ViewBag.StudentId"></select>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label">Course</label>
+        <select class="form-select" name="CourseId" asp-items="ViewBag.CourseId"></select>
+    </div>
+    <div class="col-12">
+        <button class="btn btn-success" type="submit">Enroll</button>
+        <a class="btn btn-secondary" asp-action="Index">Cancel</a>
+    </div>
+</form>
